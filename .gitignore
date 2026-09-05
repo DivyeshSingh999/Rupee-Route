@@ -1,0 +1,14 @@
+# Google/Gmail credentials - NEVER upload
+/credentials/
+
+# Build files
+/target/
+
+# Environment files
+.env
+.env.*
+
+# IDE files
+.idea/
+.vscode/
+*.iml

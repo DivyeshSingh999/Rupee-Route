@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Rupee Route - Add Transaction</title>
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        color: #222;
+    }
+
+    .header {
+        background: #222;
+        color: white;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .header h1 {
+        margin: 0;
+        font-size: 32px;
+    }
+
+    .header p {
+        margin-top: 8px;
+        color: #ccc;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 600px;
+        margin: 40px auto;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h2 {
+        margin-top: 0;
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: bold;
+    }
+
+    input,
+    select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+    }
+
+    input:focus,
+    select:focus {
+        outline: none;
+        border-color: #555;
+    }
+
+    button {
+        width: 100%;
+        padding: 13px;
+        background: #222;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #444;
+    }
+
+    .success {
+        margin-top: 20px;
+        padding: 15px;
+        background: #e8f5e9;
+        color: #2e7d32;
+        border-radius: 6px;
+        display: none;
+    }
+
+    .error {
+        margin-top: 20px;
+        padding: 15px;
+        background: #ffebee;
+        color: #c62828;
+        border-radius: 6px;
+        display: none;
+    }
+
+    .links {
+        margin-top: 25px;
+        text-align: center;
+    }
+
+    .links a {
+        margin: 0 10px;
+        color: #222;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .links a:hover {
+        text-decoration: underline;
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<div class="header">
+
+    <h1>Rupee Route</h1>
+
+    <p>Add New Transaction</p>
+
+</div>
+
+
+<div class="container">
+
+
+    <div class="card">
+
+        <h2>Enter Transaction Details</h2>
+
+
+        <form id="transactionForm">
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="description">
+                    Description
+                </label>
+
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="Example: Grocery shopping"
+                    required
+                >
+
+            </div>
+
+
+            <!-- AMOUNT -->
+
+            <div class="form-group">
+
+                <label for="amount">
+                    Amount
+                </label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Example: 500"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+
+            <!-- TYPE -->
+
+            <div class="form-group">
+
+                <label for="type">
+                    Transaction Type
+                </label>
+
+                <select id="type" required>
+
+                    <option value="">
+                        Select Type
+                    </option>
+
+                    <option value="INCOME">
+                        Income
+                    </option>
+
+                    <option value="EXPENSE">
+                        Expense
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CATEGORY -->
+
+            <div class="form-group">
+
+                <label for="category">
+                    Category
+                </label>
+
+                <select id="category" required>
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    <option value="UPI_TRANSACTIONS_CREDIT">
+                        UPI Transactions Credit
+                    </option>
+
+                    <option value="UPI_TRANSACTIONS_DEBIT">
+                        UPI Transactions Debit
+                    </option>
+
+                    <option value="ONLINE_PURCHASE">
+                        Online Purchase
+                    </option>
+
+                    <option value="DAILY_COMMUTE">
+                        Daily Commute
+                    </option>
+
+                    <option value="OFFICE_PURPOSE_COMMUTE">
+                        Office Purpose Commute
+                    </option>
+
+                    <option value="OUTSTATION_COMMUTE">
+                        Outstation Commute
+                    </option>
+
+                    <option value="FOOD">
+                        Food
+                    </option>
+
+                    <option value="ELECTRICITY">
+                        Electricity
+                    </option>
+
+                    <option value="BANK_TRANSFER_DEBIT">
+                        Bank Transfer Debit
+                    </option>
+
+                    <option value="DEBIT_CARD_TRANSACTIONS_DEBIT">
+                        Debit Card Transactions Debit
+                    </option>
+
+                    <option value="CREDIT_CARD_TRANSACTIONS_DEBIT">
+                        Credit Card Transactions Debit
+                    </option>
+
+                    <option value="CREDIT_CARD_TRANSACTIONS_CREDIT">
+                        Credit Card Transactions Credit
+                    </option>
+
+                    <option value="CHEQUE_DEBIT">
+                        Cheque Debit
+                    </option>
+
+                    <option value="CHEQUE_CREDIT">
+                        Cheque Credit
+                    </option>
+
+                    <option value="WIRED_TRANSFER_DEBIT">
+                        Wired Transfer Debit
+                    </option>
+
+                    <option value="WIRED_TRANSFER_CREDIT">
+                        Wired Transfer Credit
+                    </option>
+
+                    <option value="HOME_BILLS">
+                        Home Bills
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="form-group">
+
+                <label for="date">
+                    Date
+                </label>
+
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+
+            </div>
+
+
+            <!-- SAVE BUTTON -->
+
+            <button type="submit">
+
+                Save Transaction
+
+            </button>
+
+
+        </form>
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        <div
+            id="successMessage"
+            class="success">
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+
+        <div
+            id="errorMessage"
+            class="error">
+
+        </div>
+
+
+        <!-- LINKS -->
+
+        <div class="links">
+
+            <a href="/transactions.html">
+                View Transactions
+            </a>
+
+            <a href="/gmail/test-parser">
+                Gmail Parser
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+    // ==========================================
+    // SET TODAY'S DATE
+    // ==========================================
+
+    const dateInput =
+        document.getElementById('date');
+
+
+    const today =
+        new Date();
+
+
+    const year =
+        today.getFullYear();
+
+
+    const month =
+        String(
+            today.getMonth() + 1
+        ).padStart(2, '0');
+
+
+    const day =
+        String(
+            today.getDate()
+        ).padStart(2, '0');
+
+
+    dateInput.value =
+        `${year}-${month}-${day}`;
+
+
+    // ==========================================
+    // FORM SUBMIT
+    // ==========================================
+
+    document.getElementById(
+        'transactionForm'
+    ).addEventListener(
+        'submit',
+        function(event) {
+
+
+            event.preventDefault();
+
+
+            // Get values
+
+            const description =
+                document.getElementById(
+                    'description'
+                ).value.trim();
+
+
+            const amount =
+                document.getElementById(
+                    'amount'
+                ).value;
+
+
+            const type =
+                document.getElementById(
+                    'type'
+                ).value;
+
+
+            const category =
+                document.getElementById(
+                    'category'
+                ).value;
+
+
+            const date =
+                document.getElementById(
+                    'date'
+                ).value;
+
+
+            // Create transaction object
+
+            const transaction = {
+
+                description:
+                    description,
+
+                amount:
+                    Number(amount),
+
+                type:
+                    type,
+
+                category:
+                    category,
+
+                date:
+                    date
+
+            };
+
+
+            // Hide previous messages
+
+            document.getElementById(
+                'successMessage'
+            ).style.display = 'none';
+
+
+            document.getElementById(
+                'errorMessage'
+            ).style.display = 'none';
+
+
+            // Send to Spring Boot
+
+            fetch('/transactions', {
+
+                method: 'POST',
+
+                headers: {
+
+                    'Content-Type':
+                        'application/json'
+
+                },
+
+                body:
+                    JSON.stringify(
+                        transaction
+                    )
+
+            })
+
+
+            .then(response => {
+
+
+                if (!response.ok) {
+
+                    return response.text()
+                        .then(message => {
+
+                            throw new Error(
+                                message
+                            );
+
+                        });
+
+                }
+
+
+                return response.json();
+
+            })
+
+
+            .then(savedTransaction => {
+
+
+                const successMessage =
+                    document.getElementById(
+                        'successMessage'
+                    );
+
+
+                successMessage.textContent =
+                    'Transaction saved successfully! Transaction ID: '
+                    + savedTransaction.id;
+
+
+                successMessage.style.display =
+                    'block';
+
+
+                // Clear form
+
+                document.getElementById(
+                    'description'
+                ).value = '';
+
+
+                document.getElementById(
+                    'amount'
+                ).value = '';
+
+
+                document.getElementById(
+                    'type'
+                ).value = '';
+
+
+                document.getElementById(
+                    'category'
+                ).value = '';
+
+
+                // Keep today's date
+
+                dateInput.value =
+                    `${year}-${month}-${day}`;
+
+            })
+
+
+            .catch(error => {
+
+
+                console.error(error);
+
+
+                const errorMessage =
+                    document.getElementById(
+                        'errorMessage'
+                    );
+
+
+                errorMessage.textContent =
+                    'Unable to save transaction: '
+                    + error.message;
+
+
+                errorMessage.style.display =
+                    'block';
+
+            });
+
+        }
+    );
+
+
+</script>
+```
+
+</body>
+
+</html>

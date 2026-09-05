@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rupee Route - Login</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    background: #07111f;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(37, 99, 235, 0.25),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(16, 185, 129, 0.18),
+            transparent 30%
+        ),
+        #07111f;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.35;
+
+    animation: float 8s infinite ease-in-out;
+}
+
+.circle.one {
+    width: 250px;
+    height: 250px;
+
+    background: #2563eb;
+
+    top: 10%;
+    left: -80px;
+}
+
+.circle.two {
+    width: 180px;
+    height: 180px;
+
+    background: #10b981;
+
+    right: -50px;
+    top: 35%;
+
+    animation-delay: 2s;
+}
+
+.circle.three {
+    width: 220px;
+    height: 220px;
+
+    background: #7c3aed;
+
+    bottom: -70px;
+    left: 35%;
+
+    animation-delay: 4s;
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-30px);
+    }
+
+}
+
+/* =========================
+   LOGIN CONTAINER
+========================= */
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 20px;
+}
+
+/* =========================
+   LOGIN BOX
+========================= */
+
+.login-box {
+    padding: 45px 40px;
+
+    border-radius: 25px;
+
+    background: rgba(15, 23, 42, 0.88);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(15px);
+
+    animation: fadeUp 0.8s ease;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    text-align: center;
+
+    font-size: 30px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 10px;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.login-title {
+    text-align: center;
+
+    font-size: 28px;
+
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.login-description {
+    text-align: center;
+
+    color: #94a3b8;
+
+    line-height: 1.6;
+
+    font-size: 15px;
+
+    margin-bottom: 30px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #dbeafe;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 14px 15px;
+
+    border-radius: 12px;
+
+    border: 1px solid #334155;
+
+    outline: none;
+
+    background: #0b1729;
+
+    color: white;
+
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #60a5fa;
+
+    box-shadow:
+        0 0 0 3px rgba(96, 165, 250, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #64748b;
+}
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.login-button {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 0 25px rgba(37, 99, 235, 0.35);
+}
+
+.login-button:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+    margin-top: 18px;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    display: none;
+}
+
+.message.error {
+    color: #fca5a5;
+}
+
+.message.success {
+    color: #86efac;
+}
+
+/* =========================
+   SECURITY MESSAGE
+========================= */
+
+.security-message {
+    margin-top: 25px;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    background: rgba(16, 185, 129, 0.08);
+
+    border: 1px solid rgba(16, 185, 129, 0.2);
+
+    color: #94a3b8;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+/* =========================
+   BACK LINK
+========================= */
+
+.back-link {
+    display: block;
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #94a3b8;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #60a5fa;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    .login-container {
+        padding: 15px;
+    }
+
+    .login-box {
+        padding: 35px 25px;
+    }
+
+    .login-title {
+        font-size: 24px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     BACKGROUND
+========================= -->
+
+<div class="background">
+
+    <div class="circle one"></div>
+
+    <div class="circle two"></div>
+
+    <div class="circle three"></div>
+
+</div>
+
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <div class="logo">
+            RUPEE <span>ROUTE</span>
+        </div>
+
+
+        <h1 class="login-title">
+            Welcome Back
+        </h1>
+
+
+        <p class="login-description">
+            Login to access your Rupee Route
+            expense tracking application.
+        </p>
+
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label for="email">
+                    Gmail Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your Gmail address"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-button"
+                id="loginButton"
+            >
+                Login
+            </button>
+
+        </form>
+
+
+        <div
+            id="message"
+            class="message"
+        ></div>
+
+
+        <div class="security-message">
+            Your Gmail password is not stored by
+            Rupee Route. Google handles authentication
+            securely.
+        </div>
+
+
+        <a
+            href="/"
+            class="back-link"
+        >
+            ← Back to Rupee Route
+        </a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const loginForm =
+    document.getElementById("loginForm");
+
+const loginButton =
+    document.getElementById("loginButton");
+
+const message =
+    document.getElementById("message");
+
+
+loginForm.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const email =
+            document
+            .getElementById("email")
+            .value
+            .trim();
+
+
+        if (!email) {
+
+            showMessage(
+                "Please enter your Gmail address.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        loginButton.disabled = true;
+
+        loginButton.textContent =
+            "Connecting to Google...";
+
+
+        showMessage(
+            "Starting Google authentication...",
+            "success"
+        );
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/login",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded"
+                        },
+
+                        body:
+                            "email="
+                            +
+                            encodeURIComponent(email)
+                    }
+                );
+
+
+            const result =
+                await response.text();
+
+
+            if (response.ok) {
+
+                showMessage(
+                    "Login successful. Opening dashboard...",
+                    "success"
+                );
+
+
+                setTimeout(
+                    function() {
+
+                        window.location.href =
+                            "/dashboard.html";
+
+                    },
+                    1000
+                );
+
+            }
+            else {
+
+                showMessage(
+                    result ||
+                    "Login failed.",
+                    "error"
+                );
+
+                loginButton.disabled = false;
+
+                loginButton.textContent =
+                    "Login";
+            }
+
+
+        }
+        catch (error) {
+
+            console.error(error);
+
+            showMessage(
+                "Unable to connect to the Rupee Route server.",
+                "error"
+            );
+
+            loginButton.disabled = false;
+
+            loginButton.textContent =
+                "Login";
+        }
+
+    }
+);
+
+
+function showMessage(
+    text,
+    type
+) {
+
+    message.textContent = text;
+
+    message.className =
+        "message " + type;
+
+    message.style.display =
+        "block";
+}
+
+</script>
+
+
+</body>
+
+</html>

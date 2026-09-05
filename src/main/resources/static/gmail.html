@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rupee Route - Gmail Accounts</title>
+
+
+<style>
+
+body {
+
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+    margin:0;
+
+}
+
+
+.header {
+
+    background:#1f2937;
+    color:white;
+    padding:20px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+}
+
+
+.header a {
+
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+
+}
+
+
+.container {
+
+    max-width:900px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+
+}
+
+
+input {
+
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:6px;
+
+}
+
+
+button {
+
+    background:#2563eb;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:7px;
+    cursor:pointer;
+
+}
+
+
+button:hover {
+
+    background:#1d4ed8;
+
+}
+
+
+.account {
+
+    background:#f3f4f6;
+    padding:20px;
+    border-radius:10px;
+    margin-top:15px;
+
+}
+
+
+.message {
+
+    margin-top:15px;
+    padding:12px;
+    background:#e5e7eb;
+    border-radius:8px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+
+<h1>
+Rupee Route
+</h1>
+
+
+<nav>
+
+<a href="/dashboard.html">
+Dashboard
+</a>
+
+
+<a href="/transactions.html">
+Transactions
+</a>
+
+
+</nav>
+
+
+</header>
+
+
+
+
+<div class="container">
+
+
+<h2>
+Add Gmail Account
+</h2>
+
+
+<p>
+Connect your Gmail account and tell Rupee Route which bank emails it should read.
+</p>
+
+
+
+
+<label>
+Gmail Address
+</label>
+
+
+<input
+id="email"
+placeholder="example@gmail.com">
+
+
+
+<label>
+Bank Name
+</label>
+
+
+<input
+id="bank"
+placeholder="Example: Karnataka Bank">
+
+
+
+<label>
+Bank Notification Email
+</label>
+
+
+<input
+id="bankEmail"
+placeholder="Example: alerts@karnatakabank.com">
+
+
+
+<button onclick="addGmailAccount()">
+
+Add Gmail Account
+
+</button>
+
+
+
+<div
+id="message"
+class="message"
+style="display:none">
+
+</div>
+
+
+
+<hr>
+
+
+<h2>
+Connected Gmail Accounts
+</h2>
+
+
+
+<div id="accounts">
+
+Loading...
+
+</div>
+
+
+
+<br>
+
+
+<a href="/dashboard.html">
+
+← Back to Dashboard
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+function showMessage(text,success=true){
+
+
+const box =
+document.getElementById("message");
+
+
+box.style.display="block";
+
+
+box.innerHTML=text;
+
+
+}
+
+
+
+
+async function addGmailAccount(){
+
+
+const email =
+document.getElementById("email")
+.value
+.trim();
+
+
+const bank =
+document.getElementById("bank")
+.value
+.trim();
+
+
+
+const bankEmail =
+document.getElementById("bankEmail")
+.value
+.trim();
+
+
+
+if(!email){
+
+showMessage(
+"Please enter Gmail address"
+);
+
+return;
+
+}
+
+
+
+if(!bank){
+
+showMessage(
+"Please enter bank name"
+);
+
+return;
+
+}
+
+
+
+if(!bankEmail){
+
+showMessage(
+"Please enter bank notification email"
+);
+
+return;
+
+}
+
+
+
+
+const account={
+
+
+accountNumber:1,
+
+
+email:email,
+
+
+bank:bank,
+
+
+bankEmail:bankEmail,
+
+
+enabled:true
+
+
+};
+
+
+
+
+try{
+
+
+const response =
+await fetch(
+"/gmail/accounts",
+{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":
+"application/json"
+
+},
+
+
+body:
+JSON.stringify(account)
+
+
+});
+
+
+if(!response.ok){
+
+throw new Error();
+
+}
+
+
+
+showMessage(
+"Gmail account added successfully"
+);
+
+
+
+loadAccounts();
+
+
+
+}
+
+catch(error){
+
+
+showMessage(
+"Unable to add Gmail account"
+);
+
+
+}
+
+
+}
+
+
+
+
+
+async function loadAccounts(){
+
+
+const box =
+document.getElementById("accounts");
+
+
+
+try{
+
+
+const response =
+await fetch(
+"/gmail/accounts"
+);
+
+
+
+const data =
+await response.json();
+
+
+
+if(data.length===0){
+
+
+box.innerHTML=
+`
+<div class="message">
+
+No Gmail accounts connected.
+
+</div>
+`;
+
+
+return;
+
+
+}
+
+
+
+box.innerHTML="";
+
+
+
+data.forEach(account=>{
+
+
+box.innerHTML +=
+
+`
+
+<div class="account">
+
+
+<h3>
+
+Gmail Account ${account.accountNumber}
+
+</h3>
+
+
+<p>
+
+<strong>
+Gmail:
+</strong>
+
+${account.email}
+
+</p>
+
+
+
+<p>
+
+<strong>
+Bank:
+</strong>
+
+${account.bank}
+
+</p>
+
+
+
+<p>
+
+<strong>
+Bank Email:
+</strong>
+
+${account.bankEmail}
+
+</p>
+
+
+</div>
+
+`;
+
+
+});
+
+
+
+}
+
+catch(error){
+
+
+box.innerHTML=
+
+`
+<div class="message">
+
+Unable to load Gmail accounts.
+
+</div>
+
+`;
+
+
+}
+
+
+}
+
+
+
+
+
+loadAccounts();
+
+
+</script>
+
+
+
+</body>
+
+</html>
